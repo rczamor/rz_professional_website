@@ -6,10 +6,20 @@ export const runtime = "nodejs";
 export const maxDuration = 30;
 
 // Tried in order. Claude is preferred, but the AI Gateway free tier refuses
-// every Anthropic model with a 403. The free-tier model keeps the assistant
-// answering until the team has paid gateway credit; once it does, Claude
-// serves every request again with no code change.
-const MODELS = ["anthropic/claude-sonnet-5.5", "meta/muse-ember-1.1"];
+// every Anthropic model with a 403. The gateway catalog does not say which $0
+// models the free tier actually allows, so several are listed as fallbacks.
+// A refused model fails in well under a second, before any text is sent.
+// Once the team has paid gateway credit, Claude answers every request again
+// with no code change. reflection/beam-contributor is left out on purpose:
+// its terms let the provider train on prompts.
+const MODELS = [
+  "anthropic/claude-sonnet-5.5",
+  "nvidia/nemotron-3.5-lightning-free",
+  "stealth/glyph-cluster",
+  "recursive/flint-v1.1",
+  "subquadratic/subq-savant-1.4",
+  "meta/muse-ember-1.1",
+];
 const MAX_HISTORY = 12;
 const MAX_CHARS = 2000;
 const RATE_LIMIT = 10; // requests
@@ -88,8 +98,9 @@ export async function POST(req: Request): Promise<Response> {
   try {
     return await textStreamResponseWithFallback(
       MODELS.map(
-        (model) => () =>
-          streamText({
+        (model) => () => {
+          console.info(`[/api/chat] trying ${model}`);
+          return streamText({
             model,
             system: SYSTEM_PROMPT,
             messages,
@@ -97,7 +108,8 @@ export async function POST(req: Request): Promise<Response> {
             abortSignal: req.signal,
             // Errors are handled (and logged) by textStreamResponseWithFallback.
             onError: () => {},
-          }).fullStream
+          }).fullStream;
+        }
       )
     );
   } catch (err) {
