@@ -24,11 +24,41 @@ export async function textStreamResponseOrError(
   fullStream: AsyncIterable<StreamPart>,
   log: (message: string, err: unknown) => void = console.error
 ): Promise<Response> {
-  const iterator = fullStream[Symbol.asyncIterator]();
-  const encoder = new TextEncoder();
+  return textStreamResponseWithFallback([() => fullStream], log);
+}
 
-  const unavailable = () =>
-    Response.json({ error: UNAVAILABLE_MESSAGE }, { status: 502 });
+/**
+ * Try each stream in order and answer with the first one that produces text.
+ *
+ * Each entry starts a model call lazily, so a fallback model is only called
+ * when every earlier one fails before its first token (for example, the AI
+ * Gateway refusing a paid model on the free tier). If all of them fail, the
+ * visitor gets a 502 with a readable message.
+ */
+export async function textStreamResponseWithFallback(
+  starts: Array<() => AsyncIterable<StreamPart>>,
+  log: (message: string, err: unknown) => void = console.error
+): Promise<Response> {
+  for (const start of starts) {
+    const response = await openTextStream(start, log);
+    if (response) return response;
+  }
+  return Response.json({ error: UNAVAILABLE_MESSAGE }, { status: 502 });
+}
+
+/** Resolve to a streaming 200 once text arrives, or null if the call fails first. */
+async function openTextStream(
+  start: () => AsyncIterable<StreamPart>,
+  log: (message: string, err: unknown) => void
+): Promise<Response | null> {
+  let iterator: AsyncIterator<StreamPart>;
+  try {
+    iterator = start()[Symbol.asyncIterator]();
+  } catch (err) {
+    log("[/api/chat] model call failed:", err);
+    return null;
+  }
+  const encoder = new TextEncoder();
 
   let first: string | undefined;
   try {
@@ -36,11 +66,11 @@ export async function textStreamResponseOrError(
       const { done, value } = await iterator.next();
       if (done) {
         log("[/api/chat] stream ended before any text", null);
-        return unavailable();
+        return null;
       }
       if (value.type === "error") {
         log("[/api/chat] model call failed:", (value as { error: unknown }).error);
-        return unavailable();
+        return null;
       }
       if (value.type === "text-delta") {
         const text = (value as { text: string }).text;
@@ -49,7 +79,7 @@ export async function textStreamResponseOrError(
     }
   } catch (err) {
     log("[/api/chat] model call failed:", err);
-    return unavailable();
+    return null;
   }
 
   const body = new ReadableStream<Uint8Array>({
