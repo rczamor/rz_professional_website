@@ -1,10 +1,15 @@
 import { streamText, type ModelMessage } from "ai";
+import { textStreamResponseWithFallback, UNAVAILABLE_MESSAGE } from "@/lib/chat-stream";
 
 // Node.js runtime so we can keep simple in-memory rate limiting and avoid edge constraints.
 export const runtime = "nodejs";
 export const maxDuration = 30;
 
-const MODEL = "anthropic/claude-sonnet-4.6";
+// Tried in order. Claude is preferred, but the AI Gateway free tier refuses
+// every Anthropic model with a 403. The free-tier model keeps the assistant
+// answering until the team has paid gateway credit; once it does, Claude
+// serves every request again with no code change.
+const MODELS = ["anthropic/claude-sonnet-5.5", "meta/muse-ember-1.1"];
 const MAX_HISTORY = 12;
 const MAX_CHARS = 2000;
 const RATE_LIMIT = 10; // requests
@@ -81,20 +86,22 @@ export async function POST(req: Request): Promise<Response> {
   }
 
   try {
-    const result = streamText({
-      model: MODEL,
-      system: SYSTEM_PROMPT,
-      messages,
-      temperature: 0.4,
-      abortSignal: req.signal,
-    });
-
-    return result.toTextStreamResponse();
+    return await textStreamResponseWithFallback(
+      MODELS.map(
+        (model) => () =>
+          streamText({
+            model,
+            system: SYSTEM_PROMPT,
+            messages,
+            temperature: 0.4,
+            abortSignal: req.signal,
+            // Errors are handled (and logged) by textStreamResponseWithFallback.
+            onError: () => {},
+          }).fullStream
+      )
+    );
   } catch (err) {
     console.error("[/api/chat] streamText failed:", err);
-    return Response.json(
-      { error: "The assistant is unavailable right now. Please try again shortly." },
-      { status: 502 }
-    );
+    return Response.json({ error: UNAVAILABLE_MESSAGE }, { status: 502 });
   }
 }
