@@ -1,0 +1,184 @@
+import {
+  SectionLabel,
+  StoryBlock,
+  Pullquote,
+  Close,
+  ComparisonGrid,
+  CardGrid,
+  BigNumbers,
+} from "@/components/article/think_components";
+
+export const metadata = {
+  title: "Everyone Sells a Context Layer Now. Ask Which Step It Owns.",
+  slug: "context-layer-which-step-does-it-own",
+  excerpt:
+    "Data catalogs call governed metadata a context layer. Infrastructure vendors call memory stores a context engine. Neither is the layer that decides what a model sees. The two meanings, the naming wave, and the one question that separates a real context layer from a label.",
+  description:
+    "A context layer turns data into decision-ready context before a model acts. It isn't a data catalog or a memory store. One question tells them apart.",
+  pillar: "context-intelligence",
+  date: "December 13, 2026",
+  readTime: "6 min read",
+  badge: "Deep Dive",
+  badgeVariant: "product",
+  featured: false,
+  keywords: [
+    "context layer",
+    "what is a context layer",
+    "context layer vs data catalog",
+    "context layer data governance",
+    "context engine",
+    "ai memory layer",
+    "semantic layer vs context layer",
+    "five-step context generation",
+    "evaluate context engine vendors",
+  ],
+  faq: [
+    {
+      question: "What is a context layer?",
+      answer:
+        "A context layer is the processing tier between retrieval and inference that turns data into decision-ready context before an AI system reasons, decides, or acts. It does five jobs: curate, synthesize, consolidate, prioritize, and store intelligently. A system that only stores or only retrieves is infrastructure the context layer uses, not the layer itself.",
+    },
+    {
+      question: "Is a data catalog or semantic layer the same as a context layer?",
+      answer:
+        "No. Data governance platforms use \"context layer\" to mean governed metadata: business definitions, lineage, ownership, and semantic models that say what a field means. That work is valuable, and it lives in the data layer. It answers what the data means. A context layer for AI answers what this specific decision needs right now, and assembles it before the model sees anything.",
+    },
+    {
+      question: "How do you evaluate a context engine or memory layer vendor?",
+      answer:
+        "Pick one workflow you'd hand to an agent and walk it through the five steps: curate, synthesize, consolidate, prioritize, store intelligently. For each vendor, ask which step the product actually performs and which step it only labels. Products that label steps are the ones you pay for and then re-architect six months later.",
+    },
+    {
+      question: "When is a long context window enough instead of a context layer?",
+      answer:
+        "When the history is small enough to fit and cheap enough to send every time, stuffing it into the window is a legitimate baseline. A context layer has to beat that baseline on answer quality, not just on storage cost. If it can't, it isn't a context layer. It's RAG with a better invoice.",
+    },
+  ],
+}
+
+<StoryBlock dropcap>
+A context layer is the processing tier between retrieval and inference that turns data into decision-ready context before an AI system reasons, decides, or acts. It's the definition everything on this site is built on.
+
+It is not the definition you'll get if you search the term today.
+</StoryBlock>
+
+Search "what is a context layer" and the top answers come from data catalog and governance companies. Atlan, DataHub, Collibra. Their context layer is governed metadata: business glossaries, lineage, ownership, semantic models that tell an agent what `rev_q3_adj` actually means.
+
+Then go to the infrastructure side. In May, five enterprise platforms shipped a "context engine" or "memory layer" in 18 days. ServiceNow Context Engine. Anthropic Dreaming. Redis Context Engine. Google Memory Bank. Salesforce Agentforce Coworker.
+
+Same words. At least three different architectures. Most buyers evaluating AI infrastructure this year are comparing them as if they were one category.
+
+They aren't. And the confusion is expensive, because the part of the stack that decides whether your agent gives a good answer is the part both camps skip.
+
+<BigNumbers
+  items={[
+    { value: "5", label: "platforms shipped a \"context engine\" or \"memory layer\" in 18 days" },
+    { value: "2", label: "meanings of \"context layer\" competing for the same search" },
+    { value: "1", label: "question that tells them apart" },
+  ]}
+/>
+
+<SectionLabel>01 / Two Meanings</SectionLabel>
+
+## The governance context layer vs the AI context layer
+
+The data governance meaning is real and it's useful. If your agent doesn't know that "active customer" means something different in finance than it does in marketing, no amount of clever prompting saves you. Definitions, lineage, and access policy belong in the stack.
+
+But look at where that work sits. It describes the data. It lives in the [data layer of the four-layer stack](/thinking/what-is-a-context-layer), next to the warehouse it documents. It answers one question very well: what does this data mean?
+
+A context layer for AI answers a different question: what does this decision need, right now, in what shape?
+
+<ComparisonGrid
+  beforeLabel={'Governance "context layer"'}
+  afterLabel="AI context layer"
+  before={[
+    "Describes data: definitions, lineage, ownership, policy",
+    "Built once per dataset, maintained by data teams",
+    "Answers: what does this field mean?",
+    "Output is metadata a person or agent can look up",
+    "Sits in the data layer",
+  ]}
+  after={[
+    "Transforms data: curates, synthesizes, consolidates, prioritizes, stores",
+    "Runs per decision, every time an agent acts",
+    "Answers: what does this decision need right now?",
+    "Output is decision-ready context the model reasons over",
+    "Sits between retrieval and inference",
+  ]}
+/>
+
+A perfectly governed warehouse still hands the model a pile. Clean, well-labeled, correctly permissioned, and a pile. Someone still has to decide which twelve facts out of ten thousand matter for this account, this week, this question. That decision is the context layer. [Data is not context](/thinking/data-is-not-context), even when the data is beautifully documented.
+
+So the governance layer is an input. A good one. It is not the thing doing the work.
+
+<SectionLabel>02 / The Naming Wave</SectionLabel>
+
+## Five vendors named the layer. Most skipped the work.
+
+The infrastructure side has the opposite problem. The naming is closer to right. The architecture underneath usually isn't.
+
+Back in May I wrote that Pinecone was calling context-layer work "retrieval." That was one vendor under-naming the layer. The five launches that followed went the other way: the field finally used the right name, and skipped the architectural question buried inside it.
+
+A context engine is only a context engine if it does the work. [Curate, synthesize, consolidate, prioritize, store intelligently.](/thinking/context-layer-loop-brain) Most of what shipped in that window does one or two of those steps, usually storage and retrieval, and lists the rest as a feature on the marketing page.
+
+I don't think that's malicious. Storage and retrieval are the steps that look like infrastructure, so they're the steps infrastructure companies build. Synthesis and consolidation look like product decisions, so they get left to you. The label covers the gap.
+
+<Pullquote quote="The naming makes five products feel comparable. They're not. Some own a step. Some only name it." />
+
+<SectionLabel>03 / The Test</SectionLabel>
+
+## Which step does it own?
+
+Here's the question I'd put to every product in either camp. Not "is this a context layer," because everyone will say yes. Ask which step it owns.
+
+Pick one workflow you'd actually hand to an agent. A renewal risk review. A support escalation. A weekly pipeline summary. Walk it through the five steps, and for each vendor, write down whether the product performs the step or only labels it.
+
+<CardGrid
+  cards={[
+    {
+      num: "01",
+      title: "Curate",
+      body: "Does it decide what enters the system at all, or does it ingest everything and let similarity sort it out later?",
+    },
+    {
+      num: "02",
+      title: "Synthesize",
+      body: "Does it turn ten records about the same account into one statement the model can trust, or hand over all ten?",
+    },
+    {
+      num: "03",
+      title: "Consolidate",
+      body: "When a fact changes, does the old version get revised, or does it sit next to the new one waiting to contradict it?",
+    },
+    {
+      num: "04",
+      title: "Prioritize",
+      body: "Does it rank by what this decision needs, or by how similar a chunk is to the query?",
+    },
+    {
+      num: "05",
+      title: "Store intelligently",
+      body: "Is storage shaped by how context gets used next time, or is it a bucket with an index on it?",
+    },
+  ]}
+/>
+
+A data catalog will score well on curate, partly, because governance is a form of curation. It won't touch the other four. Most memory stores score on store and some on prioritize, if you count similarity ranking as prioritization. I don't. [Similarity is a retrieval tactic, not a judgment about what matters.](/thinking/context-layer-vs-rag)
+
+The steps a product only labels are the ones you'll end up building yourself. Better to know that before the contract than six months after it.
+
+There's also a baseline every vendor has to beat: just putting the whole history in the context window. Long windows got cheap enough this year that for small fleets, stuffing everything in costs less than running a memory layer. A context layer has to win on answer quality, not on storage. If it can't beat the window, it isn't a context layer. It's RAG with a better invoice.
+
+## Why the name fight matters
+
+This could read as a vocabulary argument. It isn't one.
+
+When two different things share a name, budgets go to whichever one is easier to buy. Governance platforms and memory stores are easy to buy. They have SKUs, procurement paths, and a slide that says "context layer." Synthesis and consolidation are harder. They're product work, specific to your decisions, and nobody sells them as a line item.
+
+So teams buy the catalog, buy the memory store, check the box, and ship an agent that still answers from a pile. Then they blame the model.
+
+[The models keep getting better.](/thinking/small-models-context-layer) Context quality doesn't improve on its own. That gap is the layer, and it's yours to build whichever vendors you pick around it.
+
+<Close kicker="The question" heading="Don't ask if it's a context layer. Ask which step it owns.">
+Governed metadata tells the model what the data means. Memory infrastructure tells it where the data lives. Neither one decides what this decision needs. That's the context layer, and it's the part you can't buy by name.
+</Close>
