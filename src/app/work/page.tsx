@@ -3,13 +3,13 @@ import Footer from "@/components/Footer";
 import { caseStudies } from "@/content/work";
 
 export const metadata = {
-  title: "Work — Suzy, Grandstage, Helm Labs, IBM | Riché Zamor",
+  title: "Work — SecurityScorecard, Suzy, Grandstage | Riché Zamor",
   description:
-    "AI product case studies across Suzy, Grandstage, Helm Labs, and IBM — 300% growth, $3.25M pipeline, $10M+ revenue impact. See the throughline →",
+    "AI product case studies from SecurityScorecard, Suzy, Grandstage, Helm Labs, and IBM: 6-week launches, 300% growth, $10M+ revenue impact.",
   openGraph: {
-    title: "Work — Suzy, Grandstage, Helm Labs, IBM | Riché Zamor",
+    title: "Work — SecurityScorecard, Suzy, Grandstage | Riché Zamor",
     description:
-      "AI product case studies across Suzy, Grandstage, Helm Labs, and IBM — 300% growth, $3.25M pipeline, $10M+ revenue impact. See the throughline →",
+      "AI product case studies from SecurityScorecard, Suzy, Grandstage, Helm Labs, and IBM: 6-week launches, 300% growth, $10M+ revenue impact.",
     url: "https://www.richezamor.com/work",
     type: "website",
     siteName: "Riché Zamor",
@@ -17,9 +17,9 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
     site: "@richezamor",
-    title: "Work — Suzy, Grandstage, Helm Labs, IBM | Riché Zamor",
+    title: "Work — SecurityScorecard, Suzy, Grandstage | Riché Zamor",
     description:
-      "AI product case studies — 300% growth, $3.25M pipeline, $10M+ revenue impact across Suzy, Grandstage, Helm Labs, and IBM.",
+      "AI product case studies from SecurityScorecard, Suzy, Grandstage, Helm Labs, and IBM: 6-week launches, 300% growth, $10M+ revenue.",
   },
   alternates: { canonical: "https://www.richezamor.com/work" },
 };

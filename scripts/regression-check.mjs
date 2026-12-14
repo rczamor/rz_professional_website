@@ -498,6 +498,37 @@ async function checkFactoryFaq() {
   );
 }
 
+// ── TRZ-2989 ────────────────────────────────────────────────────────────────
+/**
+ * SecurityScorecard is the current role everywhere the site names one, and the
+ * revenue it unblocked stays masked as $XM: the real figure must never reach
+ * rendered HTML or the llms files.
+ */
+async function checkCurrentRole() {
+  const home = await get("/");
+  const person = findType(jsonLdBlocks(home), "Person");
+  record(
+    "TRZ-2989 Person JSON-LD names SecurityScorecard as employer",
+    person?.worksFor?.name === "SecurityScorecard",
+    `worksFor: ${JSON.stringify(person?.worksFor)}`
+  );
+
+  for (const path of ["/", "/work", "/about"]) {
+    const html = await get(path);
+    record(`TRZ-2989 ${path} shows SecurityScorecard`, html.includes("SecurityScorecard"));
+    record(
+      `TRZ-2989 ${path} does not call Suzy current`,
+      !/Suzy[^<]{0,40}Present|Dec 2025 – Present/.test(html)
+    );
+  }
+
+  const leak = /\$\s?(2|8)\s?M\b[^<]{0,30}(revenue|pipeline)|(unblocked|unlocked)[^<]{0,20}\$\s?(2|8)\s?M\b/i;
+  for (const path of ["/", "/work", "/about", "/llms.txt", "/llms-full.txt"]) {
+    const body = await get(path);
+    record(`TRZ-2989 ${path} keeps SecurityScorecard revenue masked`, !leak.test(body));
+  }
+}
+
 // ── TRZ-2767 ────────────────────────────────────────────────────────────────
 /**
  * Rebuild the internal link graph the way the audit does: raw-HTML
@@ -588,6 +619,7 @@ async function main() {
   await checkCanonicalHost();
   await checkMetadataLengths(slugs);
   await checkFactoryFaq();
+  await checkCurrentRole();
   await checkInternalLinkGraph(slugs);
   await checkSitewide(slugs);
 

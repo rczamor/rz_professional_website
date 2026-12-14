@@ -99,13 +99,22 @@ const TIMELINE: TimelineEntry[] = [
     cityIds: ["nyc", "brooklyn"],
   },
   {
-    year: "2025\u2013Present",
+    year: "2025\u20132026",
     title: "The Convergence",
     company: "VP Product, Suzy + Building Sia",
     description:
       "Led the transformation from consumer survey platform to Decision Engine \u2014 enterprise product synthesizing fragmented market intelligence for 350+ brands. Also building Sia: a personal knowledge system demonstrating the five-step context architecture I advocate for.",
     metrics: "350+ brands \u00b7 Decision Engine launched April 2026",
     cityIds: ["brooklyn"],
+  },
+  {
+    year: "2026\u2013Present",
+    title: "Context at Org Scale",
+    company: "VP, Product Operations & AI Innovation, SecurityScorecard",
+    description:
+      "Took Titan AI, the company\u2019s new AI platform, from under 50% complete to an on-time launch in six weeks. Own AI transformation for the 130-person product and engineering org, and built the Product OS: an open, agent-based system that runs the full product lifecycle, from customer discovery to generated prototypes.",
+    metrics: "6-week launch \u00b7 $XM revenue unblocked \u00b7 100% Product OS adoption",
+    cityIds: ["nyc"],
   },
 ];
 

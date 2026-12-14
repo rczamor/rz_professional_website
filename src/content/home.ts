@@ -30,6 +30,13 @@ export const capabilities: CapabilityCard[] = [
 
 export const selectWork = [
   {
+    company: "SecurityScorecard",
+    role: "VP, Product Ops & AI Innovation",
+    body: "Took Titan AI, the company\u2019s new AI platform, from under 50% complete to an on-time launch in six weeks. Built the Product OS, an agent-based system that runs the full product lifecycle, now used by the entire product org.",
+    metricValue: "$XM",
+    metricLabel: "revenue unblocked",
+  },
+  {
     company: "Suzy",
     role: "VP Product",
     body: "Led the transformation of a consumer survey platform trusted by 350+ enterprise brands into a Decision Engine \u2014 synthesizing fragmented marketing intelligence into decisions organizations can act on. Built and shipped in six weeks.",
@@ -49,13 +56,6 @@ export const selectWork = [
     body: "Defined product vision for a unified enterprise data platform integrating five acquired products and proprietary datasets covering 200M+ Americans. Built the GTM motion from scratch.",
     metricValue: "$3.25M",
     metricLabel: "pipeline pre-launch",
-  },
-  {
-    company: "IBM",
-    role: "Digital Product & Growth",
-    body: "Transformed how IBM\u2019s Cloud and AI business acquired, converted, and retained ~1M users globally. Deployed growth stack across 30+ countries with 100% adoption.",
-    metricValue: "31%",
-    metricLabel: "trial conversion lift",
   },
 ];
 
