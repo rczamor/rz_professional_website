@@ -33,7 +33,7 @@ export default function WebMcpProvider() {
       description: "Get Riché Zamor's structured professional profile including bio, current role, social links, and expertise areas",
       handler: () => ({
         name: "Riché Zamor",
-        title: "VP of Product",
+        title: "VP, Product Operations & AI Innovation, SecurityScorecard",
         tagline: "2x Founder. Context Architect.",
         expertise: ["Product Management", "AI Products", "Context Architecture", "Startup Leadership"],
         social: socialLinks,
@@ -65,11 +65,11 @@ export default function WebMcpProvider() {
 
     mc.registerTool({
       name: "get_case_studies",
-      description: "Get Riché Zamor's professional case studies from Suzy, Grandstage, Helm Labs, IBM, and Phase2",
+      description: "Get Riché Zamor's professional case studies from SecurityScorecard, Suzy, Grandstage, Helm Labs, IBM, and Phase2",
       parameters: {
         type: "object",
         properties: {
-          company: { type: "string", enum: ["all", "suzy", "grandstage", "helm-labs", "ibm", "phase2"], description: "Filter by company" },
+          company: { type: "string", enum: ["all", "securityscorecard", "suzy", "grandstage", "helm-labs", "ibm", "phase2"], description: "Filter by company" },
         },
       },
       handler: (params) => {

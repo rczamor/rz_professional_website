@@ -7,7 +7,9 @@
 
 Riché Zamor is a context architect and VP of Product who designs how organizations structure knowledge for AI-driven decision-making. He has 20 years of experience building AI products, data platforms, and enterprise digital experiences.
 
-**Current Role:** VP Product at Suzy — led the transformation from a consumer survey platform to a Decision Engine synthesizing fragmented marketing intelligence for 350+ enterprise brands.
+**Current Role:** VP, Product Operations & AI Innovation at SecurityScorecard (Aug 2026 – Present). Leads Product Operations, the PMO, and Product Design, owns AI transformation for the 130-person product and engineering org, took the Titan AI platform to an on-time launch in 6 weeks, and built the Product OS, an agent-based system that runs the full product lifecycle.
+
+**Previous Role:** VP Product at Suzy (Dec 2025 – Aug 2026) — led the transformation from a consumer survey platform to a Decision Engine synthesizing fragmented marketing intelligence for 350+ enterprise brands.
 
 **Expertise:** Product Management, AI Products, Context Architecture, Startup Leadership, Go-to-Market Strategy
 
@@ -37,7 +39,13 @@ Expert decision-makers don't process more information than novices. They process
 
 ## Case Studies
 
-### Suzy — VP Product (Dec 2025 – Present)
+### SecurityScorecard — VP, Product Operations & AI Innovation (Aug 2026 – Present)
+Took Titan AI, the company's new AI platform, from under 50% complete to an on-time launch in 6 weeks. Personally built the MVPs of Titan AI's copilot and an early cyber threat detection system. Built and rolled out the Product OS: an open, agent-based system that runs the full product lifecycle, from customer discovery to generated prototypes.
+- 6 weeks to an on-time Titan AI launch
+- $XM revenue unblocked
+- 100% of the product org on the Product OS
+
+### Suzy — VP Product (Dec 2025 – Aug 2026)
 Led transformation to Decision Engine. Architected retrieval using Databricks vector DB with Qwen3-Embedding-8B. Drove inference cost optimization through model tiering. Reorganized product org from two pods into six triads.
 - 6 weeks concept to launch
 - 350+ enterprise brands
@@ -105,7 +113,8 @@ Consulting practice with J&J, Northwell Health, Twitter, Reddit, Memorial Sloan 
 
 ## Career Timeline
 
-- 2025–Present: VP Product, Suzy
+- 2026–Present: VP, Product Operations & AI Innovation, SecurityScorecard
+- 2025–2026: VP Product, Suzy
 - 2024: SVP & General Manager, Helm Labs
 - 2022–2024: Co-Founder & Head of Product, Grandstage / Spade AI
 - 2018–2021: Digital Product & Growth Leader, IBM

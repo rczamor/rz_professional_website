@@ -42,7 +42,13 @@ export const speakingEntries: SpeakingEntry[] = [
 
 export const timelineEntries: TimelineEntry[] = [
   {
-    years: "2025\u2013Present",
+    years: "2026\u2013Present",
+    title: "VP, Product Operations & AI Innovation",
+    company: "SecurityScorecard",
+    description: "Took Titan AI to an on-time launch in 6 weeks; built the agent-based Product OS",
+  },
+  {
+    years: "2025\u20132026",
     title: "VP Product",
     company: "Suzy",
     description: "Led transformation to Decision Engine; launched April 2, 2026",

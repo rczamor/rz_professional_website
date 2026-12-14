@@ -2,9 +2,27 @@ import type { CaseStudy } from "./types";
 
 export const caseStudies: CaseStudy[] = [
   {
+    company: "SecurityScorecard",
+    role: "VP, Product Operations & AI Innovation",
+    period: "Aug 2026 – Present",
+    type: "AI Platform & Product OS",
+    // Revenue is masked as $XM on purpose: the exact figure stays private.
+    metrics: [
+      { value: "6 wks", label: "Titan AI to on-time launch" },
+      { value: "$XM", label: "revenue unblocked" },
+      { value: "100%", label: "product org on the Product OS" },
+    ],
+    challenge:
+      "SecurityScorecard's new AI platform, Titan AI, was under 50% complete with six weeks to launch. At the same time, a 130-person product and engineering org needed to change how it worked, not just what it shipped, to build with AI.",
+    whatIBuilt:
+      "Lead Product Operations, the PMO, and Product Design (10 people), own AI transformation for the product and engineering org, and run special projects for the CEO, CPO, and CTO. Built and ran the acceleration programs that got Titan AI to an on-time launch and unblocked $XM in revenue. Personally built the MVPs of Titan AI's copilot and an early cyber threat detection system, now rolling out. Built and rolled out the Product OS: an open, agent-based system that runs the full product lifecycle, from customer discovery to prototypes generated in a custom prototyping platform.",
+    contextConnection:
+      "The Product OS is context architecture pointed at the product org itself. Customer discovery, decisions, and prototypes live in one system that agents can read and act on, instead of scattered across docs and tools.",
+  },
+  {
     company: "Suzy",
     role: "VP Product",
-    period: "Dec 2025 – Present",
+    period: "Dec 2025 – Aug 2026",
     type: "Decision Engine",
     metrics: [
       { value: "6 wks", label: "concept → launch" },

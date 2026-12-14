@@ -22,7 +22,12 @@ export function buildPersonEntity() {
     name: "Riché Zamor",
     url: siteUrl,
     image: `${siteUrl}/images/about/headshot.jpg`,
-    jobTitle: "VP of Product and Context Architect",
+    jobTitle: "VP, Product Operations & AI Innovation at SecurityScorecard; Context Architect",
+    worksFor: {
+      "@type": "Organization",
+      name: "SecurityScorecard",
+      url: "https://securityscorecard.com",
+    },
     description:
       "Riché Zamor is a context architect and VP of Product who designs how organizations structure knowledge for AI-driven decision-making.",
     sameAs: [
@@ -191,7 +196,6 @@ export function buildHomeJsonLd() {
     "@graph": [
       {
         ...buildPersonEntity(),
-        worksFor: { "@id": organizationId },
       },
       {
         "@type": "Organization",
